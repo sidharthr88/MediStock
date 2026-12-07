@@ -28,7 +28,7 @@ A web-based pharmacy inventory and billing application built with React, Spring 
 | Database migrations | Flyway |
 | Authentication | Spring Security, JWT |
 | Password hashing | BCrypt |
-| Backend tests | JUnit, Spring Boot Test |
+| Backend tests | JUnit, Mockito, Spring Boot Test |
 
 ## Project Structure
 
@@ -130,7 +130,7 @@ Flyway applies pending database migrations automatically.
 Open a **separate PowerShell terminal**:
 
 ```powershell
-cd MediStock\frontend
+cd D:\MediStock\frontend
 ```
 
 Create the local environment file:
@@ -161,13 +161,23 @@ The frontend environment file contains the backend API base URL:
 VITE_API_BASE_URL=http://localhost:8081/api
 ```
 
-## Test Account
 
-No default pharmacist account is seeded in the database.
+## Test Account and First-Time Setup
 
-On the first run, open the application and use the registration page to create a pharmacist account. Log in with the credentials created during registration.
+MediStock currently supports one user role: **PHARMACIST**.
 
-Passwords are stored as BCrypt hashes rather than plain text.
+No preconfigured test account is included in the repository.
+
+For the first run:
+
+1. Start the PostgreSQL database and backend.
+2. Start the frontend and open the application.
+3. Select **Register** to create a pharmacist account.
+4. Log in using the credentials created during registration.
+
+The database schema is created automatically using Flyway migrations. The reviewer can add medicines, suppliers and batches through the application to explore the inventory and billing workflows.
+
+Passwords are securely stored as BCrypt hashes. The application uses JWT authentication for protected API requests.
 
 ## API Overview
 
@@ -271,12 +281,13 @@ If sufficient valid stock is unavailable, the sale is rejected without completin
 
 ### Backend tests
 
+The backend uses JUnit 5 and Mockito for automated testing. Mockito is used to mock repository dependencies and verify sales service logic, including FEFO stock deduction and rejection of invalid sales.
+
 Set the backend environment variables as described in the backend setup section, then run:
 
 ```powershell
 cd backend
 .\mvnw.cmd clean test
-```
 
 ### Frontend lint
 
@@ -313,10 +324,14 @@ The production build currently reports a bundle-size advisory warning. The appli
 
 ## AI Tool Usage Declaration
 
-ChatGPT was used as an assistance tool during development to understand framework concepts, plan implementation, troubleshoot errors, review code and prepare documentation.
+AI assistants, including ChatGPT, were used during the development of this project for:
 
-The implementation was reviewed and tested during development. The developer is responsible for understanding the application and its functionality.
+- Understanding Spring Boot, Java, React, and PostgreSQL concepts.
+- Guidance on project structure, implementation approaches, and debugging.
+- Assistance with identifying and resolving errors.
+- Reviewing code, improving documentation, and preparing test cases.
 
+All implementation decisions and changes were reviewed and tested by the developer. The developer is responsible for understanding the project functionality, business logic, and code submitted.
 ---
 
 **MediStock | Medical Store Stock and Expiry Tracker**
