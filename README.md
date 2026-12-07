@@ -106,6 +106,7 @@ $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
 $rng.GetBytes($bytes)
 $env:JWT_SECRET = [Convert]::ToBase64String($bytes)
 $rng.Dispose()
+$env:DEMO_ACCOUNT_PASSWORD = "MediStockDemo@2026"
 ```
 
 These variables are required by the backend. The generated JWT secret is suitable for local development. Keep your actual database password and secret private.
@@ -166,14 +167,21 @@ VITE_API_BASE_URL=http://localhost:8081/api
 
 MediStock currently supports one user role: **PHARMACIST**.
 
-No preconfigured test account is included in the repository.
+A demo pharmacist account is created automatically when the backend starts for the first time, provided `DEMO_ACCOUNT_PASSWORD` is configured.
 
-For the first run:
+**Demo login credentials:**
 
-1. Start the PostgreSQL database and backend.
-2. Start the frontend and open the application.
-3. Select **Register** to create a pharmacist account.
-4. Log in using the credentials created during registration.
+| Field | Value |
+|---|---|
+| Username | `demo_pharmacist` |
+| Password | `MediStockDemo@2026` |
+| Role | `PHARMACIST` |
+
+To enable demo account creation, set the `DEMO_ACCOUNT_PASSWORD` environment variable to the password above before starting the backend.
+
+The initializer creates the account only if it does not already exist. It does not overwrite existing account credentials.
+
+Users can also create their own pharmacist account using the **Register** option.
 
 The database schema is created automatically using Flyway migrations. The reviewer can add medicines, suppliers and batches through the application to explore the inventory and billing workflows.
 
